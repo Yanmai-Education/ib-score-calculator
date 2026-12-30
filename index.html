@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IB Score Calculator — 45-Point Total, EE×TOK Matrix &amp; 9 Diploma Conditions</title>
+  <meta name="description" content="Zero-dependency IB Diploma score calculator. Enter 6 subject grades (3 HL + 3 SL or 4 HL + 2 SL), pick EE &amp; TOK grades on the interactive matrix, check all 9 diploma awarding conditions, and view approximate HKU/CUHK/HKUST, UK &amp; US target bands.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#112033">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .ym-notice-bar{background:#0b1624;border-bottom:1px solid rgba(197,164,131,.35);color:#e6e9ef;font-size:12.5px;line-height:1.45;padding:9px 0}
+    .ym-notice-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+    .ym-notice-text strong{color:#c5a483;font-weight:600}
+    .ym-notice-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+    .ym-notice-links a{color:#c5a483;text-decoration:none;font-weight:600;border-bottom:1px solid rgba(197,164,131,.4);padding-bottom:1px}
+    .ym-notice-links a:hover{color:#f7f4ef;border-bottom-color:#f7f4ef}
+    @media(max-width:680px){.ym-notice-bar{font-size:12px;padding:8px 0}}
+  </style>
+</head>
+<body>
+  <div class="ym-notice-bar" role="region" aria-label="Official Yanmai Education version">
+    <div class="container ym-notice-inner">
+      <span class="ym-notice-text"><strong>Static Open-Source Mirror</strong> — View the official full version &amp; 21-subject IB guides on yanmai.us:</span>
+      <nav class="ym-notice-links" aria-label="Official Yanmai links">
+        <a href="https://www.yanmai.us/en/ib-score-calculator">Full Calculator (EN)</a>
+        <a href="https://www.yanmai.us/zh-hk/ib-score-calculator">繁體中文版</a>
+        <a href="https://www.yanmai.us/ib-score-calculator">简体中文版</a>
+        <a href="https://www.yanmai.us/en/ib-ia">21-Subject IA Guides ↗</a>
+      </nav>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="IB Score Calculator">
+        <span class="brand-mark" aria-hidden="true">45</span>
+        <span class="brand-text">
+          <span class="brand-title" data-i18n="brandTitle">IB Score Calculator</span>
+          <span class="brand-sub" data-i18n="brandSub">EE×TOK Matrix · 9 Diploma Rules</span>
+        </span>
+      </a>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">繁體</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow" data-i18n="eyebrow">Open-Source IBDP Tool · Zero Dependencies</p>
+        <h1 class="hero-title" data-i18n="heroTitle">IB Diploma <span class="accent">Score Calculator</span></h1>
+        <p class="hero-lead" data-i18n="heroLead">Calculate your total out of 45, interact with the official EE × TOK matrix, verify all 9 IB Diploma awarding conditions live, and compare approximate target bands for HK, UK, and US universities.</p>
+      </div>
+    </section>
+
+    <section class="workspace-section">
+      <div class="container workspace-grid">
+        <!-- Left column: Inputs -->
+        <div class="panel-stack">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="section-h2" data-i18n="subjectsTitle">Six Subjects</h2>
+                <p class="card-desc" data-i18n="subjectsDesc">Supports 3 HL + 3 SL or 4 HL + 2 SL. Subject names are optional and stay in your browser.</p>
+              </div>
+              <div class="preset-btns">
+                <button type="button" class="chip-btn" id="preset-3hl" data-i18n="preset3hl">3 HL + 3 SL</button>
+                <button type="button" class="chip-btn" id="preset-4hl" data-i18n="preset4hl">4 HL + 2 SL</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="subjects-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="thSlot">#</th>
+                    <th data-i18n="thSubject">Subject Name (optional)</th>
+                    <th data-i18n="thLevel">Level</th>
+                    <th data-i18n="thGrade">Grade</th>
+                  </tr>
+                </thead>
+                <tbody id="subjects-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="toggles-row">
+              <label class="toggle-item">
+                <input type="checkbox" id="bilingual-toggle">
+                <span>
+                  <strong data-i18n="bilingualLabel">Bilingual Diploma pathway</strong>
+                  <small data-i18n="bilingualHint">Two Language A courses, or Group 3/4 taught in a language other than your Language A.</small>
+                </span>
+              </label>
+            </div>
+          </article>
+
+          <article class="card">
+            <h2 class="section-h2" data-i18n="coreTitle">Core: EE × TOK Matrix &amp; CAS</h2>
+            <p class="card-desc" data-i18n="coreDesc">Click any cell in the matrix or use the selectors below. An E in either EE or TOK is a failing condition.</p>
+
+            <div class="core-controls">
+              <label class="field">
+                <span data-i18n="eeLabel">Extended Essay (EE)</span>
+                <select id="ee-select" class="select-input">
+                  <option value="A">A</option>
+                  <option value="B" selected>B</option>
+                  <option value="C">C</option>
+                  <option value="D">D</option>
+                  <option value="E">E</option>
+                </select>
+              </label>
+              <label class="field">
+                <span data-i18n="tokLabel">Theory of Knowledge (TOK)</span>
+                <select id="tok-select" class="select-input">
+                  <option value="A">A</option>
+                  <option value="B" selected>B</option>
+                  <option value="C">C</option>
+                  <option value="D">D</option>
+                  <option value="E">E</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="matrix-wrap">
+              <table class="matrix-table" aria-label="EE and TOK points matrix">
+                <thead>
+                  <tr>
+                    <th class="matrix-corner">TOK \ EE</th>
+                    <th>A</th><th>B</th><th>C</th><th>D</th><th>E</th>
+                  </tr>
+                </thead>
+                <tbody id="matrix-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="toggles-row">
+              <label class="toggle-item">
+                <input type="checkbox" id="cas-toggle" checked>
+                <span>
+                  <strong data-i18n="casLabel">CAS requirements completed</strong>
+                  <small data-i18n="casHint">Creativity, Activity, Service portfolio signed off by your coordinator.</small>
+                </span>
+              </label>
+              <label class="toggle-item">
+                <input type="checkbox" id="conduct-toggle" checked>
+                <span>
+                  <strong data-i18n="conductLabel">No academic misconduct penalty</strong>
+                  <small data-i18n="conductHint">Uncheck to simulate a Final Award Committee penalty.</small>
+                </span>
+              </label>
+            </div>
+          </article>
+        </div>
+
+        <!-- Right column: Live Result -->
+        <aside class="result-stack">
+          <div class="score-card" id="score-card" aria-live="polite">
+            <div class="score-top">
+              <div>
+                <span class="score-label" data-i18n="totalScoreLabel">Estimated IB Total</span>
+                <div class="score-number"><span id="total-score">32</span><small>/ 45</small></div>
+              </div>
+              <div class="status-pill" id="diploma-status">PASS</div>
+            </div>
+            <div class="score-breakdown">
+              <div class="mini-stat">
+                <span data-i18n="statSubjects">Subjects</span>
+                <strong id="subjects-sum">30</strong>
+              </div>
+              <div class="mini-stat">
+                <span data-i18n="statCore">EE + TOK</span>
+                <strong id="core-points">+2</strong>
+              </div>
+              <div class="mini-stat">
+                <span data-i18n="statHL">HL Top 3</span>
+                <strong id="hl-sum">15</strong>
+              </div>
+              <div class="mini-stat">
+                <span data-i18n="statSL">SL Sum</span>
+                <strong id="sl-sum">15</strong>
+              </div>
+            </div>
+            <p class="bilingual-badge" id="bilingual-badge" hidden data-i18n="bilingualBadge">Bilingual Diploma eligible (confirm Language A / Group 3–4 rules with your coordinator)</p>
+            <p class="hl-warning" id="hl-warning" hidden data-i18n="hlWarning">Diploma requires exactly 3 or 4 HL subjects (currently invalid).</p>
+            <p class="score-verdict" id="score-verdict"></p>
+          </div>
+
+          <article class="card">
+            <h2 class="section-h2" data-i18n="conditionsTitle">9 IB Diploma Conditions</h2>
+            <p class="card-desc" data-i18n="conditionsDesc">Every condition must pass — reaching 24 points alone is not enough.</p>
+            <ul class="rules-list" id="rules-list"></ul>
+            <p class="fine-note" data-i18n="nGradeNote">Note: Receiving an "N" (no grade) in any contributing subject, EE, or TOK also prevents the diploma from being awarded.</p>
+          </article>
+        </aside>
+      </div>
+    </section>
+
+    <section class="bands-section">
+      <div class="container">
+        <div class="bands-head">
+          <div>
+            <h2 class="section-h2" data-i18n="bandsTitle">Approximate University Target Bands</h2>
+            <p class="card-desc" data-i18n="bandsDesc">Indicative public admissions reference ranges for planning only. Always verify official entry requirements, conditional offers, and required HL subjects on each university's website for your entry year.</p>
+          </div>
+          <span class="approx-tag" data-i18n="approxTag">Reference Estimates Only</span>
+        </div>
+
+        <div class="bands-grid" id="bands-grid"></div>
+      </div>
+    </section>
+
+    <section class="faq-section">
+      <div class="container">
+        <div class="card">
+          <h2 class="section-h2" data-i18n="notesTitle">How IB Scoring Works</h2>
+          <div class="notes-grid">
+            <div>
+              <h3 class="note-h3" data-i18n="note1Title">4 HL + 2 SL Rule</h3>
+              <p class="note-p" data-i18n="note1Body">Under IB General Regulations, when taking 4 HL subjects the three highest HL grades count towards the 12-point HL minimum, and the 2 SL subjects need at least 5 points combined (instead of 9 for 3 SL).</p>
+            </div>
+            <div>
+              <h3 class="note-h3" data-i18n="note2Title">Grade Boundaries &amp; Predictions</h3>
+              <p class="note-p" data-i18n="note2Body">Raw mark boundaries shift every May and November session. University conditional offers often specify both a total score and exact grades in relevant HL subjects (e.g. Math AA HL or Chemistry HL).</p>
+            </div>
+            <div>
+              <h3 class="note-h3" data-i18n="note3Title">Privacy &amp; Offline Use</h3>
+              <p class="note-p" data-i18n="note3Body">All calculations run locally in your browser. Zero tracking, zero external CDNs, and full CLI/unit-test parity via ib_calculator.py.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand" data-i18n="footerMaintainer">Community open-source tool maintained by Yanmai Education.</p>
+        <p class="footer-disclaimer" data-i18n="footerDisclaimer">Estimates only — not an official IB result or university admissions guarantee.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.yanmai.us/en/ib-score-calculator" target="_blank" rel="noopener noreferrer">Yanmai Calculator (EN) ↗</a>
+        <a href="https://www.yanmai.us/zh-hk/ib-score-calculator" target="_blank" rel="noopener noreferrer">言麥分數計算器 (繁) ↗</a>
+        <a href="https://github.com/Yanmai-Education/ib-score-calculator" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
